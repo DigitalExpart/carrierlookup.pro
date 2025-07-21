@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - CarrierLookup.Pro</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+            --light-text: #fff;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f5ff;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #1a2a6c, #3498db);
+            border-radius: var(--border-radius);
+            color: var(--light-text);
+            margin-bottom: 40px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .toc-container {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 40px;
+        }
+        
+        .toc-heading {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .toc-heading h2 {
+            color: var(--secondary-color);
+            font-size: 2rem;
+        }
+        
+        .toc-icon {
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .last-updated {
+            font-style: italic;
+            color: #7f8c8d;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+            font-size: 1.4rem;
+        }
+        
+        .section p {
+            margin-bottom: 15px;
+        }
+        
+        .section ul {
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .section li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .section li:before {
+            content: "•";
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .highlight-box {
+            background-color: #e3f2fd;
+            padding: 20px;
+            border-left: 4px solid var(--primary-color);
+            margin: 20px 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        .contact-section {
+            background-color: var(--light-bg);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+        }
+        
+        .acceptance-section {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(to right, #e3f2fd, #f8f9fa);
+            border-radius: var(--border-radius);
+            margin-top: 40px;
+            border: 2px dashed var(--primary-color);
+        }
+        
+        .acceptance-section p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+                padding: 20px;
+            }
+            
+            header {
+                background: var(--primary-color);
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CarrierLookup.Pro</h1>
+            <p>Terms of Service Agreement</p>
+        </header>
+        
+        <div class="toc-container">
+            <div class="toc-heading">
+                <div class="toc-icon">✓</div>
+                <h2>Terms of Service</h2>
+            </div>
+            
+            <div class="last-updated">Last Updated: [Date]</div>
+            
+            <div class="section">
+                <h3>1. Introduction</h3>
+                <p>Welcome to CarrierLookup.Pro ("Service", "Website", "We", "Us", or "Our"). These Terms of Service ("Terms") govern your access to and use of the CarrierLookup.Pro website and services.</p>
+                <p>By accessing or using our Service, you ("User", "You") agree to be bound by these Terms and our Privacy Policy. If you disagree with any part of these Terms, you may not access the Service.</p>
+            </div>
+            
+            <div class="section">
+                <h3>2. Service Description</h3>
+                <p>CarrierLookup.Pro provides a telecommunications carrier identification service:</p>
+                <ul>
+                    <li>Users may enter phone numbers to identify the associated carrier</li>
+                    <li>Results are provided in real-time via third-party API integration</li>
+                    <li>Service is provided "as is" without warranties of any kind</li>
+                </ul>
+                
+                <div class="highlight-box">
+                    <p><strong>Privacy Commitment:</strong> We do not store phone numbers entered for lookups or the resulting carrier information. All processing occurs in real-time with immediate deletion after results are returned. See our <a href="/privacy-policy.html">Privacy Policy</a> for details.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>3. Acceptable Use</h3>
+                <p>You agree to use our Service lawfully and ethically:</p>
+                <ul>
+                    <li><strong>Permitted Use:</strong> Personal or business carrier identification needs</li>
+                    <li><strong>Prohibited Use:</strong>
+                        <ul>
+                            <li>Automated queries, scraping, or bulk lookups</li>
+                            <li>Harassment, stalking, or illegal surveillance</li>
+                            <li>Fraudulent or unlawful activities</li>
+                            <li>Reverse engineering or compromising service security</li>
+                            <li>Commercial resale of lookup results</li>
+                        </ul>
+                    </li>
+                    <li>We reserve the right to terminate access for violation of these terms</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>4. Intellectual Property</h3>
+                <p>All intellectual property rights in the Service are owned by or licensed to us:</p>
+                <ul>
+                    <li>Website content, design, and code are protected by copyright</li>
+                    <li>"CarrierLookup.Pro" and our logo are trademarks</li>
+                    <li>Lookup results are provided for personal use only</li>
+                    <li>You retain rights to any content you submit to the Service</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>5. Disclaimers</h3>
+                <p>The Service is provided without warranties:</p>
+                <ul>
+                    <li>We do not guarantee accuracy, completeness, or reliability of lookup results</li>
+                    <li>Service availability is not guaranteed and may be interrupted</li>
+                    <li>We disclaim all warranties including merchantability and fitness for purpose</li>
+                    <li>Carrier information may change without notice</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>6. Limitation of Liability</h3>
+                <p>To the maximum extent permitted by law:</p>
+                <ul>
+                    <li>We shall not be liable for any indirect, incidental, or consequential damages</li>
+                    <li>Our total liability for any claims related to the Service is limited to $50 USD</li>
+                    <li>We are not responsible for third-party content or services</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>7. Third-Party Services</h3>
+                <p>Our Service relies on and integrates with third parties:</p>
+                <ul>
+                    <li>Carrier data provided by AbstractAPI (their terms apply)</li>
+                    <li>Analytics services that collect anonymized usage data</li>
+                    <li>Advertising networks that display non-personalized ads</li>
+                    <li>We are not responsible for third-party terms or practices</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>8. Modifications</h3>
+                <p>We may update these Terms at our discretion:</p>
+                <ul>
+                    <li>Material changes will be notified via website notice</li>
+                    <li>Continued use after changes constitutes acceptance</li>
+                    <li>You should review Terms periodically for updates</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>9. Termination</h3>
+                <p>We may suspend or terminate access:</p>
+                <ul>
+                    <li>For violation of these Terms</li>
+                    <li>For any reason with 30 days notice</li>
+                    <li>Immediately for illegal or harmful activities</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>10. Governing Law & Disputes</h3>
+                <p>These Terms shall be governed by English law. Any disputes:</p>
+                <ul>
+                    <li>Will be resolved through good faith negotiation</li>
+                    <li>May be submitted to binding arbitration in London, UK</li>
+                    <li>Class actions are waived where permitted by law</li>
+                </ul>
+            </div>
+            
+            <div class="contact-section">
+                <h3>11. Contact Information</h3>
+                <p>For questions about these Terms, please contact us:</p>
+                <p>Email: [Your Contact Email]<br>
+                Mailing Address: [Your Business Address, if applicable]</p>
+            </div>
+            
+            <div class="acceptance-section">
+                <p>By using CarrierLookup.Pro, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.</p>
+                <p>These Terms constitute the entire agreement between you and CarrierLookup.Pro regarding our Service.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Copyright © [Year] CarrierLookup.Pro. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Automatic year updating
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year in footer
+            const yearElements = document.querySelectorAll('[Year]');
+            const currentYear = new Date().getFullYear();
+            yearElements.forEach(el => {
+                el.textContent = currentYear;
+            });
+            
+            // Set current date
+            const dateElements = document.querySelectorAll('[Date]');
+            const currentDate = new Date().toLocaleDateString('en-GB', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            dateElements.forEach(el => {
+                el.textContent = currentDate;
+            });
+        });
+    </script>
+</body>
+</html>

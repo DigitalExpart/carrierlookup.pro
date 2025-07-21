@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarrierLookup PRO | Professional Phone Carrier Identification</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Professional phone carrier identification service. Identify carriers from over 190 countries instantly.">
+    <meta property="og:title" content="CarrierLookup PRO | Professional Phone Carrier Identification">
+    <meta property="og:description" content="Identify carriers from over 190 countries with our extensive database.">
+    <meta property="og:image" content="https://example.com/og-image.jpg">
+    <meta property="og:url" content="https://carrierlookup.pro">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232563eb' d='M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z'/%3E%3C/svg%3E">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==== PROFESSIONAL STYLES ==== */
+        :root {
+            --pro-blue: #2563EB;
+            --pro-blue-dark: #1D4ED8;
+            --pro-green: #10B981;
+            --pro-green-dark: #0da271;
+            --pro-accent: #F59E0B;
+            --dark: #1E293B;
+            --light: #F8FAFC;
+            --light-gray: #F1F5F9;
+            --medium-gray: #CBD5E1;
+            --dark-gray: #64748B;
+            --error-red: #EF4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f7ff 0%, #f8fafc 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ==== HEADER ==== */
+        header {
+            background: linear-gradient(135deg, var(--pro-blue), var(--pro-blue-dark));
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(29, 78, 216, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            pointer-events: none;
+        }
+        
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 15px;
+        }
+        
+        .logo-text {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+        
+        .pro-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: var(--pro-blue);
+            border-radius: 8px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            padding: 8px 18px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            height: 58px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-left: 4px; 
+            transition: all 0.3s ease;
+        }
+        
+        .satellite-icon {
+            font-size: 2.8rem;
+            color: white;
+            margin-right: 5px;
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+            font-weight: 500;
+        }
+        
+        /* ==== INPUT SECTION ==== */
+        .input-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            max-width: 800px;
+            margin: -30px auto 40px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid var(--light-gray);
+            text-align: center;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        .input-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+            text-align: center;
+        }
+        
+        .input-description {
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        #phoneInput {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        #phoneInput:focus {
+            border-color: var(--pro-blue);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+        
+        #checkBtn {
+            background: var(--pro-blue);
+            color: white;
+            border: none;
+            padding: 18px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        #checkBtn:hover, #checkBtn:focus {
+            background: var(--pro-blue-dark);
+            outline: 2px solid var(--pro-blue-dark);
+            outline-offset: 2px;
+        }
+        
+        .error-message {
+            color: var(--error-red);
+            margin-top: 8px;
+            font-size: 0.9rem;
+            display: none;
+            text-align: center;
+        }
+        
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 100px;
+            font-weight: 500;
+        }
+        
+        /* ==== RESULTS SECTION ==== */
+        .result-section {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            display: none;
+            border: 1px solid #d1fae5;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .result-section.visible {
+            display: block;
+            opacity: 1;
+        }
+        
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            color: var(--pro-green);
+            justify-content: center;
+        }
+        
+        .result-header i {
+            font-size: 1.8rem;
+        }
+        
+        .result-grid {
+            display: grid;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        /* Mobile layout (single column) */
+        .result-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--light-gray);
+            text-align: center;
+            width: 100%;
+        }
+        
+        /* Desktop layout (landscape) */
+        @media (min-width: 768px) {
+            .result-grid {
+                grid-template-columns: repeat(3, 1fr);
+                grid-template-rows: auto auto;
+                grid-template-areas:
+                    "phone type location"
+                    "center-center center-center center-center";
+            }
+            
+            .result-card {
+                min-height: 150px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            
+            .result-card:nth-child(1) { grid-area: phone; }
+            .result-card:nth-child(2) { grid-area: type; }
+            .result-card:nth-child(3) { grid-area: location; }
+            
+            /* Bottom row container */
+            .bottom-row-container {
+                grid-area: center-center;
+                display: flex;
+                justify-content: center;
+                gap: 25px;
+                margin-top: 10px;
+            }
+            
+            .bottom-row-container .result-card {
+                width: 300px;
+            }
+        }
+        
+        .result-label {
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .result-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .carrier-value {
+            color: var(--pro-green);
+        }
+        
+        /* ==== OFFERS SECTION ==== */
+        .offers-section {
+            margin-top: 40px;
+        }
+        
+        .offers-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            color: var(--dark);
+            justify-content: center;
+        }
+        
+        .offers-header i {
+            color: var(--pro-accent);
+            font-size: 1.8rem;
+        }
+        
+        .offer-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .offer-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--light-gray);
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .offer-icon {
+            font-size: 2.5rem;
+            color: var(--pro-blue);
+            margin-bottom: 20px;
+        }
+        
+        .offer-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .offer-description {
+            color: var(--dark-gray);
+            margin-bottom: 25px;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+        
+        .offer-btn {
+            display: inline-block;
+            background: var(--pro-green);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.3s;
+            text-align: center;
+        }
+        
+        .offer-btn:hover, .offer-btn:focus {
+            background: var(--pro-green-dark);
+            outline: 2px solid var(--pro-green);
+            outline-offset: 2px;
+        }
+        
+        /* ==== FEATURES SECTION ==== */
+        .features-section {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--dark-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--pro-blue);
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .feature-description {
+            color: var(--dark-gray);
+            line-height: 1.7;
+        }
+        
+        /* ==== FOOTER ==== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: left;
+            padding: 0 20px;
+            align-items: start;
+        }
+        
+        .footer-column:first-child {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .footer-logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            position: relative;
+            color: white;
+            letter-spacing: -1px;
+        }
+        
+        .footer-logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .footer-pro-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--pro-blue);
+            color: white;
+            border-radius: 8px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            padding: 3px 11px;
+            height: 35px;
+            text-transform: uppercase;
+            margin-left: 4px;
+        }
+        
+        .footer-satellite-icon {
+            font-size: 1.8rem;
+            color: var(--pro-blue);
+            margin-right: 4px;
+        }
+        
+        .footer-about {
+            color: #CBD5E1;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .footer-heading {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .footer-link {
+            color: #94A3B8;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .footer-link:hover, .footer-link:focus {
+            color: white;
+            outline: none;
+        }
+        
+        .copyright {
+            color: #94A3B8;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* ==== FOOTER LAYOUT FIXES ==== */
+        @media (min-width: 992px) {
+            .footer-content {
+                grid-template-columns: 1.5fr repeat(3, 1fr);
+                gap: 30px;
+            }
+            .footer-column {
+                padding: 0 10px;
+            }
+            .footer-column:first-child {
+                padding-left: 0;
+            }
+            .footer-column:last-child {
+                padding-right: 0;
+            }
+        }
+        
+        /* ==== LOADING ANIMATION ==== */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        /* ==== RESPONSIVE DESIGN ==== */
+        @media (max-width: 768px) {
+            .logo-text {
+                font-size: 2.4rem;
+            }
+            
+            .pro-badge {
+                font-size: 1.8rem;
+                padding: 6px 14px;
+                height: 45px;
+            }
+            
+            .satellite-icon {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+                padding: 0 20px;
+            }
+            
+            .input-section, .result-section {
+                padding: 30px 20px;
+            }
+            
+            .trust-badges {
+                gap: 15px;
+            }
+            
+            .badge {
+                padding: 10px 20px;
+            }
+            
+            .features-section {
+                padding: 40px 20px;
+            }
+            
+            .offer-cards, .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .footer-pro-badge {
+                font-size: 1.1rem;
+                height: 30px;
+                padding: 2px 8px;
+            }
+            
+            .footer-satellite-icon {
+                font-size: 1.5rem;
+            }
+            
+            /* Fixed mobile spacing */
+            .bottom-row-container {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+        
+        /* ==== ACCESSIBILITY ==== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+        
+        button:focus, a:focus {
+            outline: 2px solid var(--pro-blue);
+            outline-offset: 2px;
+        }
+
+        /* ==== Cookie Notice Styles (from CarrierLookupPro-Cookie-Notice.html) ==== */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+            --light-text: #fff;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        #cookie-notice {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+            opacity: 1;
+            animation: slideIn 0.5s ease-out forwards;
+        }
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        .cookie-content {
+            flex: 1;
+            min-width: 250px;
+        }
+        .cookie-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        .btn-outline:hover {
+            background-color: #f0f7ff;
+        }
+        .preferences-container {
+            width: 100%;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            display: none;
+        }
+        .cookie-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        @media (max-width: 768px) {
+            #cookie-notice {
+                flex-direction: column;
+                text-align: center;
+            }
+            .cookie-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER SECTION -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-satellite-dish satellite-icon"></i>
+                    <h1 class="logo-text">CarrierLookup</h1>
+                    <div class="pro-badge">PRO</div>
+                </div>
+                <p class="tagline">Professional-grade phone carrier identification</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- INPUT SECTION -->
+        <section class="input-section">
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <label for="phoneInput" class="input-label">Phone Number</label>
+                    <p class="input-description">Enter phone number with country code</p>
+                    <input 
+                        type="tel" 
+                        id="phoneInput" 
+                        placeholder="e.g. +14158586273"
+                        aria-label="Phone number to lookup"
+                        aria-describedby="phoneDescription"
+                    >
+                    <div id="phoneDescription" class="sr-only">Enter phone number with country code</div>
+                    <div id="errorMessage" class="error-message" aria-live="polite" role="alert"></div>
+                </div>
+                
+                <button id="checkBtn">
+                    <i class="fas fa-search"></i> Check Carrier
+                </button>
+            </div>
+            <div class="trust-badges">
+                <div class="badge">
+                    <i class="fas fa-lock"></i>
+                    <span>Secure & Private</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-bolt"></i>
+                    <span>Instant Results</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-globe"></i>
+                    <span>Global Coverage</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- RESULTS SECTION -->
+        <section class="result-section" id="resultSection">
+            <div class="result-header">
+                <i class="fas fa-sim-card"></i>
+                <h2>Carrier Information</h2>
+            </div>
+            
+            <div class="result-grid">
+                <div class="result-card">
+                    <div class="result-label">Phone Number</div>
+                    <div class="result-value" id="resultNumber">(555) 123-4567</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Line Type</div>
+                    <div class="result-value" id="resultType">Mobile</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Location</div>
+                    <div class="result-value" id="resultLocation">New York, NY</div>
+                </div>
+                
+                <div class="bottom-row-container">
+                    <div class="result-card">
+                        <div class="result-label">Country</div>
+                        <div class="result-value" id="resultCountry">United States</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">Carrier</div>
+                        <div class="result-value carrier-value" id="resultCarrier">T-Mobile USA</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- OFFERS SECTION -->
+            <div class="offers-section">
+                <div class="offers-header">
+                    <i class="fas fa-gift"></i>
+                    <h2>Recommended Offers</h2>
+                </div>
+                
+                <div class="offer-cards">
+                    <div class="offer-card">
+                        <div class="offer-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="offer-title">Switch to T-Mobile</div>
+                        <p class="offer-description">Get $200 cashback when you switch carriers. Limited time offer!</p>
+                        <a href="javascript:void(0)" class="offer-btn">Claim $200 Bonus</a>
+                    </div>
+                    
+                    <div class="offer-card">
+                        <div class="offer-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="offer-title">Block Spam Calls</div>
+                        <p class="offer-description">RoboKiller blocks 99% of spam calls with a 14-day free trial.</p>
+                        <a href="javascript:void(0)" class="offer-btn">Try RoboKiller</a>
+                    </div>
+                    
+                    <div class="offer-card">
+                        <div class="offer-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <div class="offer-title">Home Internet</div>
+                        <p class="offer-description">Get Verizon 5G Home Internet for just $50/month with free setup.</p>
+                        <a href="javascript:void(0)" class="offer-btn">Get Home Internet</a>
+                    </div>
+                    
+                    <div class="offer-card">
+                        <div class="offer-icon">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                        <div class="offer-title">International Roaming</div>
+                        <p class="offer-description">Get affordable roaming packages starting at $5/day in 120+ countries.</p>
+                        <a href="javascript:void(0)" class="offer-btn">View Roaming Plans</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FEATURES SECTION -->
+        <section class="features-section">
+            <div class="section-header">
+                <h2>Why Choose CarrierLookup.pro?</h2>
+                <p>Our professional-grade service offers unmatched accuracy and features</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="feature-title">Lightning Fast</h3>
+                    <p class="feature-description">Get carrier information in seconds with our high-speed API integration.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="feature-title">Global Coverage</h3>
+                    <p class="feature-description">Identify carriers from over 190 countries with our extensive database.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Secure & Private</h3>
+                    <p class="feature-description">We never store lookups. Phone numbers are API processed and immediately deleted.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo-container">
+                        <div class="footer-logo">
+                            <i class="fas fa-satellite-dish footer-satellite-icon"></i>
+                            <div class="footer-logo-text">CarrierLookup</div>
+                            <div class="footer-pro-badge">PRO</div>
+                        </div>
+                    </div>
+                    <p class="footer-about">
+                        Professional-grade phone carrier identification service trusted worldwide.
+                    </p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">
+                            <i class="fas fa-chevron-right"></i> Home
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-heading">Legal</h3>
+                    <div class="footer-links">
+                        <a href="Privacy-Policy.html" class="footer-link">
+                            <i class="fas fa-chevron-right"></i> Privacy Policy
+                        </a>
+                        <a href="Terms-of-Service.html" class="footer-link">
+                            <i class="fas fa-chevron-right"></i> Terms of Service
+                        </a>
+                        <a href="CarrierLookupPro-Cookie-Notice.html" class="footer-link">
+                            <i class="fas fa-cookie-bite"></i> Cookie Settings
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-heading">Contact</h3>
+                    <div class="footer-links">
+                        <a href="mailto:support@carrierlookup.pro" class="footer-link">
+                            <i class="fas fa-envelope"></i> Email Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2025 CarrierLookup PRO - Professional phone carrier identification service. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Notice Popup (from CarrierLookupPro-Cookie-Notice.html) -->
+    <div id="cookie-notice">
+        <div class="cookie-content">
+            <h3>Your Privacy Choices</h3>
+            <p>We use cookies to enhance your experience. Carrier lookups never use cookies or store your data. For other services, you can choose your preferences below.</p>
+            <p><a href="Privacy-Policy.html" style="color: var(--primary-color);">Learn more in our Privacy Policy</a></p>
+        </div>
+        <div class="cookie-buttons">
+            <button id="cookie-accept" class="btn btn-primary">Accept All</button>
+            <button id="cookie-reject" class="btn btn-outline">Reject Non-Essential</button>
+            <button id="cookie-settings" class="btn btn-outline">Preferences</button>
+        </div>
+        <div class="preferences-container" id="preferences-container">
+            <div class="cookie-option">
+                <div>
+                    <strong>Essential Cookies</strong>
+                    <p>Required for basic site functionality. Always active.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked disabled>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="cookie-option">
+                <div>
+                    <strong>Analytics Cookies</strong>
+                    <p>Help us understand how visitors use our site.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="analytics-consent">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="cookie-option">
+                <div>
+                    <strong>Advertising Cookies</strong>
+                    <p>Support our service through non-personalized ads.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="advertising-consent">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="cookie-buttons">
+                <button id="save-preferences" class="btn btn-primary">Save Preferences</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkBtn = document.getElementById('checkBtn');
+            const phoneInput = document.getElementById('phoneInput');
+            const resultSection = document.getElementById('resultSection');
+            const errorMessage = document.getElementById('errorMessage');
+            const API_KEY = '4678670eaee94e72a34308c9a887e9d0';
+            const API_URL = 'https://phonevalidation.abstractapi.com/v1/';
+            
+            // Handle lookup
+            checkBtn.addEventListener('click', function() {
+                // Reset error message
+                errorMessage.style.display = 'none';
+                errorMessage.textContent = '';
+                phoneInput.setAttribute('aria-invalid', 'false');
+                
+                // Get raw input value
+                const rawPhoneNumber = phoneInput.value.trim();
+                
+                // Clean the phone number: allow + at beginning and digits
+                const cleanedPhone = rawPhoneNumber.replace(/[^\d+]/g, '');
+                
+                // Validate phone number format
+                if (!cleanedPhone) {
+                    showError("Please enter a phone number");
+                    return;
+                }
+                
+                // International format validation (5-15 digits after optional +)
+                const phonePattern = /^\+?[0-9]{5,15}$/;
+                
+                if (!phonePattern.test(cleanedPhone)) {
+                    showError("Please enter a valid international phone number (5-15 digits)");
+                    return;
+                }
+                
+                // Show loading state
+                checkBtn.innerHTML = '<span class="loading"></span> Checking...';
+                checkBtn.disabled = true;
+                
+                // Make API call to carrier lookup service (using AbstractAPI)
+                const encodedPhone = encodeURIComponent(cleanedPhone);
+                const apiEndpoint = `${API_URL}?api_key=${API_KEY}&phone=${encodedPhone}`;
+                
+                fetch(apiEndpoint)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`API request failed with status ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (!data.valid) {
+                        showError("Invalid phone number - please check and try again");
+                        return;
+                    }
+                    
+                    // Update results with API data
+                    document.getElementById('resultNumber').textContent = data.format?.local || rawPhoneNumber;
+                    document.getElementById('resultCarrier').textContent = data.carrier || 'Unknown';
+                    document.getElementById('resultCountry').textContent = data.country?.name || 'Unknown';
+                    document.getElementById('resultType').textContent = data.type ? capitalizeFirstLetter(data.type) : 'Unknown';
+                    document.getElementById('resultLocation').textContent = data.location || 'Unknown';
+                    
+                    // Show results with animation
+                    resultSection.classList.add('visible');
+                    
+                    // Scroll to results
+                    resultSection.scrollIntoView({ behavior: 'smooth' });
+                })
+                .catch(error => {
+                    console.error('API Error:', error);
+                    showError(`Service temporarily unavailable. Please try again later.`);
+                })
+                .finally(() => {
+                    // Reset button
+                    checkBtn.innerHTML = '<i class="fas fa-search"></i> Check Carrier';
+                    checkBtn.disabled = false;
+                });
+            });
+            
+            // Helper function to capitalize first letter
+            function capitalizeFirstLetter(string) {
+                return string.charAt(0).toUpperCase() + string.slice(1);
+            }
+            
+            // Show error message
+            function showError(message) {
+                errorMessage.textContent = message;
+                errorMessage.style.display = 'block';
+                phoneInput.setAttribute('aria-invalid', 'true');
+                phoneInput.focus();
+            }
+            
+            // Keyboard accessibility
+            phoneInput.addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    checkBtn.click();
+                }
+            });
+            
+            // Add example phone numbers on focus for user convenience
+            phoneInput.addEventListener('focus', function() {
+                if (!this.value) {
+                    this.placeholder = 'e.g. +14155551234';
+                }
+            });
+            
+            phoneInput.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.placeholder = 'e.g. +14158586273';
+                }
+            });
+        });
+
+        // Cookie functions
+        function setCookie(name, value, days) {
+            let expires = "";
+            if (days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + (value || "") + expires + "; path=/; SameSite=Lax";
+        }
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+        // Check if user is in EU/UK (simplified for demo)
+        function shouldShowNotice() {
+            const euTimezones = [
+                'Europe/London', 'Europe/Paris', 'Europe/Berlin', 'Europe/Madrid',
+                'Europe/Rome', 'Europe/Amsterdam', 'Europe/Brussels', 'Europe/Vienna'
+            ];
+            const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            return euTimezones.includes(userTimezone);
+        }
+        // Load services based on consent
+        function loadServices() {
+            const consent = getCookie('cookie_consent');
+            if (consent === 'all' || (consent && consent.includes('analytics'))) {
+                // Load analytics script (replace with your actual implementation)
+                console.log('Loading analytics scripts...');
+            }
+            if (consent === 'all' || (consent && consent.includes('advertising'))) {
+                // Load advertising script (replace with your actual implementation)
+                console.log('Loading advertising scripts...');
+            }
+        }
+        // Show/hide cookie notice
+        function showCookieNotice() {
+            const notice = document.getElementById('cookie-notice');
+            notice.style.display = 'flex';
+        }
+        function hideCookieNotice() {
+            const notice = document.getElementById('cookie-notice');
+            notice.style.display = 'none';
+        }
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if we need to show the notice
+            if (!getCookie('cookie_consent') && shouldShowNotice()) {
+                showCookieNotice();
+            } else {
+                // Load services if consent already given
+                loadServices();
+            }
+            // Setup event listeners
+            document.getElementById('cookie-accept').addEventListener('click', function() {
+                setCookie('cookie_consent', 'all', 365);
+                hideCookieNotice();
+                loadServices();
+            });
+            document.getElementById('cookie-reject').addEventListener('click', function() {
+                setCookie('cookie_consent', 'essential', 365);
+                hideCookieNotice();
+            });
+            document.getElementById('cookie-settings').addEventListener('click', function() {
+                const container = document.getElementById('preferences-container');
+                container.style.display = container.style.display === 'block' ? 'none' : 'block';
+            });
+            document.getElementById('save-preferences').addEventListener('click', function() {
+                const analytics = document.getElementById('analytics-consent').checked;
+                const advertising = document.getElementById('advertising-consent').checked;
+                const preferences = [];
+                if (analytics) preferences.push('analytics');
+                if (advertising) preferences.push('advertising');
+                setCookie('cookie_consent', preferences.join(','), 365);
+                hideCookieNotice();
+                loadServices();
+            });
+            // Footer Cookie Settings link
+            document.getElementById('cookie-settings-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                showCookieNotice();
+            });
+        });
+    </script>
+</body>
+</html>

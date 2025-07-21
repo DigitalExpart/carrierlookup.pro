@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent - CarrierLookup.Pro</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+            --light-text: #fff;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f5ff;
+            color: var(--dark-text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #1a2a6c, #3498db);
+            border-radius: var(--border-radius);
+            color: var(--light-text);
+            margin-bottom: 40px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .main-content {
+            flex: 3;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 25px;
+        }
+        
+        .card h2 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .card p {
+            margin-bottom: 15px;
+        }
+        
+        .card ul {
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .card li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight {
+            background-color: #e3f2fd;
+            padding: 20px;
+            border-left: 4px solid var(--primary-color);
+            margin: 20px 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        /* Cookie Notice Styles */
+        #cookie-notice {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+            opacity: 0;
+            transform: translateX(-50%) translateY(30px);
+            animation: slideIn 0.5s ease-out forwards;
+        }
+        
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        
+        .cookie-content {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .cookie-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-outline:hover {
+            background-color: #f0f7ff;
+        }
+        
+        .preferences-container {
+            width: 100%;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            display: none;
+        }
+        
+        .cookie-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            #cookie-notice {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .cookie-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cookie Consent Implementation</h1>
+            <p>For CarrierLookup.Pro - Privacy-First Carrier Lookup Service</p>
+        </header>
+        
+        <div class="content">
+            <div class="main-content">
+                <div class="card">
+                    <h2>Cookie Notice Implementation</h2>
+                    <p>This implementation provides a GDPR-compliant cookie consent notice that appears for EU/UK visitors. The notice:</p>
+                    
+                    <ul>
+                        <li>Only appears for users in regions that require consent</li>
+                        <li>Allows users to accept all, reject non-essential, or customize preferences</li>
+                        <li>Respects user choices with cookie storage</li>
+                        <li>Does not load analytics/ads scripts until consent is given</li>
+                        <li>Works with your privacy-first approach</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <p><strong>Important:</strong> The cookie notice will automatically appear at the bottom of the screen when needed. You can test it using the button below.</p>
+                        <button id="test-notice" class="btn btn-primary">Test Cookie Notice</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2>Implementation Instructions</h2>
+                    <p>To add this to your website:</p>
+                    
+                    <ol>
+                        <li>Copy the HTML/CSS/JS from this page</li>
+                        <li>Place the CSS in your site's stylesheet or in a &lt;style&gt; tag</li>
+                        <li>Place the HTML structure at the bottom of your page (before &lt;/body&gt;)</li>
+                        <li>Place the JavaScript in a &lt;script&gt; tag or external JS file</li>
+                        <li>Update the script loading functions with your actual analytics/ads scripts</li>
+                    </ol>
+                    
+                    <p>The notice will automatically detect EU/UK users and show only when required.</p>
+                </div>
+                
+                <div class="card">
+                    <h2>Privacy-First Design</h2>
+                    <p>This implementation aligns with CarrierLookup.Pro's privacy principles:</p>
+                    
+                    <ul>
+                        <li><strong>No unnecessary cookies:</strong> Only essential cookies for functionality</li>
+                        <li><strong>Granular control:</strong> Users can choose which services to enable</li>
+                        <li><strong>Minimal data:</strong> Only stores consent preferences</li>
+                        <li><strong>Transparency:</strong> Clear explanations of each cookie type</li>
+                        <li><strong>Respectful:</strong> Non-intrusive design that doesn't block content</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Cookie Consent Implementation for CarrierLookup.Pro | Privacy-First Carrier Lookup Service</p>
+        </footer>
+    </div>
+    
+    <!-- Cookie Notice -->
+    <div id="cookie-notice">
+        <div class="cookie-content">
+            <h3>Your Privacy Choices</h3>
+            <p>We use cookies to enhance your experience. Carrier lookups never use cookies or store your data. For other services, you can choose your preferences below.</p>
+            <p><a href="/privacy-policy.html" style="color: var(--primary-color);">Learn more in our Privacy Policy</a></p>
+        </div>
+        <div class="cookie-buttons">
+            <button id="cookie-accept" class="btn btn-primary">Accept All</button>
+            <button id="cookie-reject" class="btn btn-outline">Reject Non-Essential</button>
+            <button id="cookie-settings" class="btn btn-outline">Preferences</button>
+        </div>
+        
+        <div class="preferences-container" id="preferences-container">
+            <div class="cookie-option">
+                <div>
+                    <strong>Essential Cookies</strong>
+                    <p>Required for basic site functionality. Always active.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked disabled>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            
+            <div class="cookie-option">
+                <div>
+                    <strong>Analytics Cookies</strong>
+                    <p>Help us understand how visitors use our site.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="analytics-consent">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            
+            <div class="cookie-option">
+                <div>
+                    <strong>Advertising Cookies</strong>
+                    <p>Support our service through non-personalized ads.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="advertising-consent">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            
+            <div class="cookie-buttons">
+                <button id="save-preferences" class="btn btn-primary">Save Preferences</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Cookie functions
+        function setCookie(name, value, days) {
+            let expires = "";
+            if (days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + (value || "") + expires + "; path=/; SameSite=Lax";
+        }
+        
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+        
+        // Check if user is in EU/UK (simplified for demo)
+        function shouldShowNotice() {
+            // In a real implementation, you would use geolocation API or server-side detection
+            // For this demo, we'll simulate EU detection based on timezone
+            const euTimezones = [
+                'Europe/London', 'Europe/Paris', 'Europe/Berlin', 'Europe/Madrid',
+                'Europe/Rome', 'Europe/Amsterdam', 'Europe/Brussels', 'Europe/Vienna'
+            ];
+            
+            const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            return euTimezones.includes(userTimezone);
+        }
+        
+        // Load services based on consent
+        function loadServices() {
+            const consent = getCookie('cookie_consent');
+            
+            if (consent === 'all' || (consent && consent.includes('analytics'))) {
+                // Load analytics script (replace with your actual implementation)
+                console.log('Loading analytics scripts...');
+                
+                // Example: 
+                // window.dataLayer = window.dataLayer || [];
+                // function gtag(){dataLayer.push(arguments);}
+                // gtag('js', new Date());
+                // gtag('config', 'GA_MEASUREMENT_ID');
+            }
+            
+            if (consent === 'all' || (consent && consent.includes('advertising'))) {
+                // Load advertising script (replace with your actual implementation)
+                console.log('Loading advertising scripts...');
+            }
+        }
+        
+        // Show/hide cookie notice
+        function showCookieNotice() {
+            const notice = document.getElementById('cookie-notice');
+            notice.style.display = 'flex';
+        }
+        
+        function hideCookieNotice() {
+            const notice = document.getElementById('cookie-notice');
+            notice.style.display = 'none';
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if we need to show the notice
+            if (!getCookie('cookie_consent') && shouldShowNotice()) {
+                showCookieNotice();
+            } else {
+                // Load services if consent already given
+                loadServices();
+            }
+            
+            // Setup event listeners
+            document.getElementById('cookie-accept').addEventListener('click', function() {
+                setCookie('cookie_consent', 'all', 365);
+                hideCookieNotice();
+                loadServices();
+            });
+            
+            document.getElementById('cookie-reject').addEventListener('click', function() {
+                setCookie('cookie_consent', 'essential', 365);
+                hideCookieNotice();
+                // Only essential services are loaded by default
+            });
+            
+            document.getElementById('cookie-settings').addEventListener('click', function() {
+                const container = document.getElementById('preferences-container');
+                container.style.display = container.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            document.getElementById('save-preferences').addEventListener('click', function() {
+                const analytics = document.getElementById('analytics-consent').checked;
+                const advertising = document.getElementById('advertising-consent').checked;
+                
+                const preferences = [];
+                if (analytics) preferences.push('analytics');
+                if (advertising) preferences.push('advertising');
+                
+                setCookie('cookie_consent', preferences.join(','), 365);
+                hideCookieNotice();
+                loadServices();
+            });
+            
+            // Test button for demo purposes
+            document.getElementById('test-notice').addEventListener('click', function() {
+                // Clear any existing consent
+                document.cookie = 'cookie_consent=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                showCookieNotice();
+            });
+        });
+    </script>
+</body>
+</html>
